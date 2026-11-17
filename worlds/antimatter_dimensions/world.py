@@ -4,7 +4,7 @@ from worlds.AutoWorld import World
 
 from . import items, locations
 from . import options as ad_options
-from . import web_world
+from . import regions, rules, web_world
 
 
 class AntimatterDimensionsWorld(World):
@@ -12,7 +12,7 @@ class AntimatterDimensionsWorld(World):
     Antimatter Dimensions is an idle game about ever increasing amounts of antimatter.
     """
 
-    game = "Antimatter Dimensions"
+    game = "antimatter_dimensions"
 
     web = web_world.AntimatterDimensionsWebWorld()
 
