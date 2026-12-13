@@ -1,11 +1,12 @@
 from rule_builder.rules import False_, True_
 
+from ..rules.currencies import CanGetAntimatter
 from .location_types import Group, LocationData
 
 
 class Achievement:
     a11 = LocationData("Achievement 11", 1011, True_(), groups=frozenset({Group.ACHIEVEMENTS}))
-    a12 = LocationData("Achievement 12", 1012, False_(), groups=frozenset({Group.ACHIEVEMENTS}))
+    a12 = LocationData("Achievement 12", 1012, CanGetAntimatter(2), groups=frozenset({Group.ACHIEVEMENTS}))
     a13 = LocationData("Achievement 13", 1013, False_(), groups=frozenset({Group.ACHIEVEMENTS}))
     a14 = LocationData("Achievement 14", 1014, False_(), groups=frozenset({Group.ACHIEVEMENTS}))
     a15 = LocationData("Achievement 15", 1015, False_(), groups=frozenset({Group.ACHIEVEMENTS}))

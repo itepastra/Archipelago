@@ -3,6 +3,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from BaseClasses import ItemClassification, Location
+from rule_builder.rules import Rule
+from worlds.antimatter_dimensions.region_tables import RegionNames
 
 from . import items
 from .location_tables.achievements import Achievement
@@ -27,4 +29,18 @@ def create_all_locations(world: AntimatterDimensionsWorld) -> None:
 
 
 def create_regular_locations(world: AntimatterDimensionsWorld) -> None:
-    pass
+
+    achievement_region = world.get_region(RegionNames.achievements)
+
+    achievement_locations: dict[str, int] = {
+        achievement.name: achievement.id
+        for achievement in (v for v in vars(Achievement).values() if isinstance(v, LocationData))
+    }
+    achievement_rules: dict[str, Rule] = {
+        achievement.name: achievement.rule
+        for achievement in (v for v in vars(Achievement).values() if isinstance(v, LocationData))
+    }
+
+    achievement_region.add_locations(achievement_locations)
+    for name, rule in achievement_rules.items():
+        world.set_rule(world.get_location(name), rule)

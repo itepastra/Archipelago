@@ -42,7 +42,7 @@ def create_all_items(world: AntimatterDimensionsWorld) -> None:
     itempool: list[Item] = []
 
     for achievement in (v for v in vars(Achievement).values() if isinstance(v, ItemData)):
-        itempool.append(world.create_item(achievement))
+        itempool.append(world.create_item(achievement.name))
 
     number_of_items = len(itempool)
     number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player))

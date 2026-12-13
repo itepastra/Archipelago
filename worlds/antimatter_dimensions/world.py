@@ -1,5 +1,6 @@
 from typing import Any, Mapping
 
+from worlds.antimatter_dimensions.region_tables import RegionNames
 from worlds.AutoWorld import World
 
 from . import items, locations
@@ -22,7 +23,7 @@ class AntimatterDimensionsWorld(World):
     location_name_to_id = locations.LOCATION_NAME_TO_ID
     item_name_to_id = items.ITEM_NAME_TO_ID
 
-    origin_region_name = "Antimatter Universe"
+    origin_region_name = RegionNames.antimatter_dimensions
 
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)

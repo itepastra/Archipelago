@@ -1,7 +1,14 @@
+from __future__ import annotations
+
 import enum
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 from rule_builder.rules import Rule
+
+if TYPE_CHECKING:
+    from ..locations import AntimatterDimensionsLocation
+    from ..world import AntimatterDimensionsWorld
 
 
 class Group(enum.Enum):
