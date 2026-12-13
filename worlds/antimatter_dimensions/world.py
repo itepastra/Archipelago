@@ -9,7 +9,7 @@ from . import options as ad_options
 from . import regions, rules, web_world
 
 
-class AntimatterDimensionsWorld(World):
+class AntimatterDimensionsWorld(CachedRuleBuilderWorld):
     """
     Antimatter Dimensions is an idle game about ever increasing amounts of antimatter.
     """

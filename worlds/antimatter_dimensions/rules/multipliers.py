@@ -6,12 +6,11 @@ from .upgrade_data import UpgradeData
 
 def get_total_mult(antimatter: float, upgrades: UpgradeData) -> float:
     buy10 = get_buy_10_mult(antimatter, upgrades)
+
     dimboost = dimboost_multiplier(antimatter, upgrades)
     ach_power = achievement_power(upgrades)
-
     count_highest = 10 * max(1, dim_8_buy_count(antimatter, upgrades))
-    tickspeed = math.log10(tickspeed_base(antimatter, upgrades)) * tickspeed_buy_count(antimatter, upgrades)
-    per_dimension = buy10 + dimboost + ach_power
+    per_dimension = dimboost + ach_power
 
     highest_dim = (
         8
@@ -22,8 +21,9 @@ def get_total_mult(antimatter: float, upgrades: UpgradeData) -> float:
             else 6 if antimatter >= 18 else 5 if antimatter >= 13 else 4 if antimatter >= 10 else 1
         )
     )
+    tickspeed = math.log10(tickspeed_base(antimatter, upgrades)) * tickspeed_buy_count(antimatter, upgrades)
 
-    return per_dimension * highest_dim + math.log10(count_highest)
+    return buy10 + per_dimension * highest_dim + math.log10(count_highest)
 
 
 def tickspeed_base(antimatter: float, upgrades: UpgradeData) -> float:
@@ -53,8 +53,8 @@ def buy_10_multiplier(upgrades: UpgradeData):
 
     lmult = math.log10(mult)
 
-    lmult += 0.1 if upgrades.infinity_ad_buy_10_mult else 0
-    lmult += 0.01 if upgrades.a58 else 0
+    lmult += math.log10(1.1) if upgrades.infinity_ad_buy_10_mult else 0
+    lmult += math.log10(1.01) if upgrades.a58 else 0
 
     return lmult
 
@@ -85,7 +85,7 @@ def achievement_power(u: UpgradeData):
 
     base_power = 1.25**full_lines * 1.03**ach_count
 
-    return base_power
+    return math.log10(base_power)
 
 
 def dimboost_multiplier(antimatter: float, upgrades: UpgradeData):
@@ -163,7 +163,7 @@ def dim_8_buy_count(antimatter: float, upgrades: UpgradeData) -> float:
 
 def dimboost_buy_count(antimatter: float, upgrades: UpgradeData) -> float:
     if dim_8_buy_count(antimatter, upgrades) > 2:
-        return math.floor(dim_8_buy_count(antimatter, upgrades) - math.log10(15)) + 5
+        return math.floor(dim_8_buy_count(antimatter, upgrades) / 1.5) + 5
     else:
         return 4
 
