@@ -16,11 +16,6 @@ if TYPE_CHECKING:
 GAME = "Antimatter Dimensions"
 
 
-def set_all_rules(world: AntimatterDimensionsWorld) -> None:
-
-    set_achievement_rules(world)
-
-
 @dataclass()
 class CanGoal(Rule[AntimatterDimensionsWorld], game=GAME):
     @override
@@ -37,3 +32,9 @@ class CanGoal(Rule[AntimatterDimensionsWorld], game=GAME):
 def set_achievement_rules(world: AntimatterDimensionsWorld) -> None:
     for achievement in (v for v in vars(Achievement).values() if isinstance(v, LocationData)):
         world.set_rule(achievement.name, achievement.rule)
+
+
+def set_all_rules(world: AntimatterDimensionsWorld) -> None:
+    set_achievement_rules(world)
+
+    world.set_completion_rule(CanGoal())

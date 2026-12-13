@@ -1,5 +1,6 @@
 from typing import Any, Mapping
 
+from rule_builder.cached_world import CachedRuleBuilderWorld
 from worlds.antimatter_dimensions.region_tables import RegionNames
 from worlds.AutoWorld import World
 
@@ -13,7 +14,7 @@ class AntimatterDimensionsWorld(World):
     Antimatter Dimensions is an idle game about ever increasing amounts of antimatter.
     """
 
-    game = "antimatter_dimensions"
+    game = "Antimatter Dimensions"
 
     web = web_world.AntimatterDimensionsWebWorld()
 
